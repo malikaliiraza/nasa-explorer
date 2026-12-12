@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/network_image.dart';
 import '../../../mars/presentation/pages/mars_photo_detail_page.dart';
@@ -97,8 +98,8 @@ class _SavedPageState extends State<SavedPage> {
                   children: [
                     const Icon(
                       Icons.bookmark_outline,
-                      size: 56,
-                      color: Colors.white70,
+                      size: 40,
+                      color: AppTheme.mutedText,
                       semanticLabel: 'No saved items',
                     ),
                     const SizedBox(height: 16),
@@ -177,11 +178,11 @@ class _SavedItemCard extends StatelessWidget {
                 width: 96,
                 height: 96,
                 child: ColoredBox(
-                  color: Color(0xFF0D1420),
+                  color: AppTheme.surface,
                   child: Center(
                     child: Icon(
                       Icons.image_not_supported_outlined,
-                      color: Colors.white54,
+                      color: AppTheme.mutedText,
                     ),
                   ),
                 ),
@@ -201,7 +202,7 @@ class _SavedItemCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${item.kind == SavedItemKind.apod ? 'APOD' : 'Mars photo'} • ${item.subtitle}',
-                      style: theme.textTheme.bodySmall,
+                      style: AppTheme.monoMeta,
                     ),
                   ],
                 ),
