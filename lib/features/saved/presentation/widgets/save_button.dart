@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../data/saved_repository.dart';
 import '../../domain/entities/saved_item.dart';
 
@@ -91,7 +92,7 @@ class _SaveButtonState extends State<SaveButton> {
         _isSaved ? Icons.favorite : Icons.favorite_outline,
         semanticLabel: _isSaved ? 'Remove from favourites' : 'Save',
       ),
-      color: _isSaved ? Colors.redAccent : null,
+      color: _isSaved ? AppTheme.negative : null,
       tooltip: _isSaved ? 'Remove from favourites' : 'Save',
       onPressed: _checked ? _toggle : null,
       // 48dp touch target.
