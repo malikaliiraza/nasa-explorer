@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/near_earth_object.dart';
 
 /// One asteroid in the feed list: name, hazard badge, size,
@@ -37,7 +38,7 @@ class NeoCard extends StatelessWidget {
                   _HazardBadge(hazardous: hazardous),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               _InfoRow(
                 icon: Icons.straighten_outlined,
                 label: 'Diameter',
@@ -71,22 +72,34 @@ class _HazardBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Colour is never the only signal: the label text differs too.
-    final color = hazardous ? const Color(0xFFFC3D21) : const Color(0xFF2E9E5B);
+    // Quiet semantic tag: a small dot and text, not a glowing pill.
+    final color = hazardous ? AppTheme.negative : AppTheme.positive;
     final label = hazardous ? 'Potentially hazardous' : 'Safe';
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color),
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
       ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: color,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -111,7 +124,7 @@ class _InfoRow extends StatelessWidget {
         Icon(icon, size: 18, color: theme.textTheme.bodySmall?.color),
         const SizedBox(width: 8),
         SizedBox(
-          width: 96,
+          width: 104,
           child: Text(label, style: theme.textTheme.bodySmall),
         ),
         Expanded(
@@ -119,6 +132,7 @@ class _InfoRow extends StatelessWidget {
             value,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurface,
+              fontFeatures: AppTheme.tabular,
             ),
           ),
         ),
