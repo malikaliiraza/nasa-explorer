@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Placeholder for a feature arriving later in v0.1.0 (Days 3–4).
+import '../theme/app_theme.dart';
+
+/// Placeholder for a feature arriving later.
 /// Shows a clear "coming soon" state instead of a blank screen.
 class ComingSoonPage extends StatelessWidget {
   const ComingSoonPage({
@@ -25,7 +27,7 @@ class ComingSoonPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 56, color: Colors.white70),
+              Icon(icon, size: 40, color: AppTheme.mutedText),
               const SizedBox(height: 16),
               Text(title, style: theme.textTheme.titleLarge),
               const SizedBox(height: 8),
@@ -35,7 +37,7 @@ class ComingSoonPage extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
-              const Chip(label: Text('Coming soon in v0.1.0')),
+              Text('Coming soon', style: AppTheme.monoMeta),
             ],
           ),
         ),

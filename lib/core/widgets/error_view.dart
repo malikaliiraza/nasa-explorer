@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+
 /// Full-screen error state with a 48dp retry button.
 /// The retry callback is required so the user can always recover.
 class ErrorView extends StatelessWidget {
@@ -18,8 +20,8 @@ class ErrorView extends StatelessWidget {
           children: [
             const Icon(
               Icons.cloud_off_outlined,
-              size: 48,
-              color: Colors.white70,
+              size: 40,
+              color: AppTheme.mutedText,
               semanticLabel: 'Connection error',
             ),
             const SizedBox(height: 16),
@@ -34,12 +36,12 @@ class ErrorView extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh, size: 20),
+                icon: const Icon(Icons.refresh, size: 18),
                 label: const Text('Try again'),
               ),
             ),
