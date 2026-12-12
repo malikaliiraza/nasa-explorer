@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/network_image.dart';
 import '../../domain/entities/mars_photo.dart';
 
@@ -30,7 +31,7 @@ class MarsPhotoCard extends StatelessWidget {
               right: 0,
               bottom: 0,
               child: Container(
-                padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
+                padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
@@ -45,16 +46,18 @@ class MarsPhotoCard extends StatelessWidget {
                     Text(
                       'Sol ${photo.sol}',
                       style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        fontFamily: 'monospace',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: AppTheme.primaryText,
+                        fontFeatures: AppTheme.tabular,
                       ),
                     ),
                     Text(
                       photo.cameraName,
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Colors.white70,
+                        color: AppTheme.secondaryText,
                       ),
                     ),
                   ],
