@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/network_image.dart';
 import '../../../saved/data/saved_repository.dart';
 import '../../../saved/domain/entities/saved_item.dart';
@@ -100,7 +101,7 @@ class _DetailRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 110,
+            width: 112,
             child: Text(label, style: theme.textTheme.bodySmall),
           ),
           Expanded(
@@ -108,6 +109,7 @@ class _DetailRow extends StatelessWidget {
               value.isEmpty ? '—' : value,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurface,
+                fontFeatures: AppTheme.tabular,
               ),
             ),
           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/network/api_exception.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -244,7 +245,7 @@ class _MarsPageState extends State<MarsPage> {
                     child: Text(
                       _inputError!,
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.secondary,
+                        color: AppTheme.negative,
                       ),
                     ),
                   ),
@@ -341,7 +342,7 @@ class _ControlsCard extends StatelessWidget {
               if (mode == _MarsQueryMode.earthDate)
                 OutlinedButton.icon(
                   onPressed: onPickDate,
-                  icon: const Icon(Icons.calendar_month_outlined, size: 20),
+                  icon: const Icon(Icons.calendar_month_outlined, size: 18),
                   label: Text(
                     'Earth date: ${AppConfig.formatDate(selectedDate)}',
                     semanticsLabel:
@@ -378,7 +379,7 @@ class _ControlsCard extends StatelessWidget {
               const SizedBox(height: 16),
               ElevatedButton.icon(
                 onPressed: onSearch,
-                icon: const Icon(Icons.search, size: 20),
+                icon: const Icon(Icons.search, size: 18),
                 label: const Text('Load photos'),
               ),
             ],
@@ -433,8 +434,8 @@ class _PhotosArea extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.landscape_outlined,
-                      size: 56,
-                      color: Colors.white70,
+                      size: 40,
+                      color: AppTheme.mutedText,
                       semanticLabel: 'No photos',
                     ),
                     const SizedBox(height: 16),
