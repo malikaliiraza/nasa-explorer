@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/network/api_exception.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -182,7 +183,7 @@ class _ApodContent extends StatelessWidget {
       // the day. Show an explicit placeholder panel instead; the real
       // explanation is still shown below.
       media = const ColoredBox(
-        color: Color(0xFF0D1420),
+        color: AppTheme.surface,
         child: Center(
           child: Padding(
             padding: EdgeInsets.all(24),
@@ -191,8 +192,8 @@ class _ApodContent extends StatelessWidget {
               children: [
                 Icon(
                   Icons.image_not_supported_outlined,
-                  size: 56,
-                  color: Colors.white70,
+                  size: 40,
+                  color: AppTheme.mutedText,
                   semanticLabel: 'Placeholder image from NASA',
                 ),
                 SizedBox(height: 12),
@@ -200,8 +201,8 @@ class _ApodContent extends StatelessWidget {
                   'NASA placeholder image',
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                    color: AppTheme.primaryText,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -222,12 +223,12 @@ class _ApodContent extends StatelessWidget {
             )
           else
             const ColoredBox(
-              color: Color(0xFF0D1420),
+              color: AppTheme.surface,
               child: Center(
                 child: Icon(
                   Icons.play_circle_outline,
-                  size: 64,
-                  color: Colors.white70,
+                  size: 48,
+                  color: AppTheme.mutedText,
                 ),
               ),
             ),
@@ -254,27 +255,28 @@ class _ApodContent extends StatelessWidget {
     }
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (apod.isPlaceholder) ...[
             Container(
-              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF3A2A00),
+                color: AppTheme.surface,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFB78A00)),
+                border: Border.all(color: AppTheme.hairline),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Icon(
                     Icons.warning_amber_outlined,
-                    size: 22,
-                    color: Color(0xFFFFC94D),
+                    size: 20,
+                    color: AppTheme.warning,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,9 +285,7 @@ class _ApodContent extends StatelessWidget {
                           'NASA is returning a placeholder image for this date, '
                           'not the real picture. The explanation below is the '
                           'real one.',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFFFFE9B0),
-                          ),
+                          style: theme.textTheme.bodyMedium,
                         ),
                         const SizedBox(height: 8),
                         OutlinedButton(
@@ -300,43 +300,52 @@ class _ApodContent extends StatelessWidget {
             ),
             const SizedBox(height: 12),
           ],
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: onPickDate,
-                  icon: const Icon(Icons.calendar_month_outlined, size: 20),
-                  label: Text(
-                    'Picture date: ${AppConfig.formatDate(apod.date)}',
-                    semanticsLabel:
-                        'Picture date ${AppConfig.formatDate(apod.date)}. Tap to change date.',
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: onPickDate,
+                    icon: const Icon(Icons.calendar_month_outlined, size: 18),
+                    label: Text(
+                      'Picture date: ${AppConfig.formatDate(apod.date)}',
+                      semanticsLabel:
+                          'Picture date ${AppConfig.formatDate(apod.date)}. Tap to change date.',
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              SaveButton(
-                item: SavedItem.fromApod(apod),
-                repository: savedRepository,
-              ),
-            ],
+                const SizedBox(width: 8),
+                SaveButton(
+                  item: SavedItem.fromApod(apod),
+                  repository: savedRepository,
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           ApodCard(apod: apod, media: media),
           if (apod.isVideo) ...[
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () => onOpenVideo(apod.url),
-                icon: const Icon(Icons.play_arrow, size: 20),
-                label: const Text('Watch video'),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () => onOpenVideo(apod.url),
+                  icon: const Icon(Icons.play_arrow, size: 18),
+                  label: const Text('Watch video'),
+                ),
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              'Today’s picture is a video. Tap above to watch it in your browser.',
-              style: theme.textTheme.bodySmall,
-              textAlign: TextAlign.center,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                'Today’s picture is a video. Tap above to watch it in your browser.',
+                style: theme.textTheme.bodySmall,
+                textAlign: TextAlign.center,
+              ),
             ),
           ],
         ],
