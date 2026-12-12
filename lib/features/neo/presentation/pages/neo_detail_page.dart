@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/near_earth_object.dart';
 
 /// Detail view for one asteroid: full close-approach data,
@@ -31,9 +32,7 @@ class NeoDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final hazardous = neo.isPotentiallyHazardous;
-    final hazardColor = hazardous
-        ? const Color(0xFFFC3D21)
-        : const Color(0xFF2E9E5B);
+    final hazardColor = hazardous ? AppTheme.negative : AppTheme.positive;
     return Scaffold(
       appBar: AppBar(title: const Text('Asteroid')),
       body: SingleChildScrollView(
@@ -46,24 +45,37 @@ class NeoDetailPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: hazardColor.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: hazardColor),
-                ),
-                child: Text(
-                  hazardous
-                      ? 'Potentially hazardous'
-                      : 'Not potentially hazardous',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: hazardColor,
+                  color: hazardColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                    color: hazardColor.withValues(alpha: 0.35),
                   ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 6,
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: hazardColor,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      hazardous
+                          ? 'Potentially hazardous'
+                          : 'Not potentially hazardous',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: hazardColor,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -113,7 +125,7 @@ class NeoDetailPage extends StatelessWidget {
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: () => _openJplLink(context),
-                icon: const Icon(Icons.open_in_new, size: 20),
+                icon: const Icon(Icons.open_in_new, size: 18),
                 label: const Text('View on NASA JPL database'),
               ),
             ],
@@ -146,7 +158,7 @@ class _DetailRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 130,
+            width: 132,
             child: Text(label, style: theme.textTheme.bodySmall),
           ),
           Expanded(
@@ -154,6 +166,7 @@ class _DetailRow extends StatelessWidget {
               value.isEmpty ? '—' : value,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurface,
+                fontFeatures: AppTheme.tabular,
               ),
             ),
           ),

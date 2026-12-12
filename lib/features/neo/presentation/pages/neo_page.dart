@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/network/api_exception.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -163,7 +164,7 @@ class _NeoPageState extends State<NeoPage> {
               child: Text(
                 _inputError!,
                 style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.secondary,
+                  color: AppTheme.negative,
                 ),
               ),
             ),
@@ -211,7 +212,7 @@ class _ControlsCard extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: onPickStartDate,
-                      icon: const Icon(Icons.calendar_month_outlined, size: 20),
+                      icon: const Icon(Icons.calendar_month_outlined, size: 18),
                       label: Text(
                         'From ${AppConfig.formatDate(startDate)}',
                         semanticsLabel:
@@ -224,7 +225,7 @@ class _ControlsCard extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: onPickEndDate,
-                      icon: const Icon(Icons.calendar_month_outlined, size: 20),
+                      icon: const Icon(Icons.calendar_month_outlined, size: 18),
                       label: Text(
                         'To ${AppConfig.formatDate(endDate)}',
                         semanticsLabel:
@@ -244,7 +245,7 @@ class _ControlsCard extends StatelessWidget {
               const SizedBox(height: 12),
               ElevatedButton.icon(
                 onPressed: onLoad,
-                icon: const Icon(Icons.search, size: 20),
+                icon: const Icon(Icons.search, size: 18),
                 label: const Text('Load asteroids'),
               ),
             ],
@@ -302,8 +303,8 @@ class _FeedArea extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.public_outlined,
-                      size: 56,
-                      color: Colors.white70,
+                      size: 40,
+                      color: AppTheme.mutedText,
                       semanticLabel: 'No asteroids',
                     ),
                     const SizedBox(height: 16),
@@ -348,7 +349,7 @@ class _FeedArea extends StatelessWidget {
                 child: Text(
                   '${objects.length} asteroids in this range'
                   '${hazardousCount > 0 ? ' • $hazardousCount potentially hazardous' : ''}',
-                  style: theme.textTheme.bodyMedium,
+                  style: AppTheme.monoMeta.copyWith(fontSize: 13),
                 ),
               );
             }
